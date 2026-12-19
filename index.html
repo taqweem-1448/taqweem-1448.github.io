@@ -408,9 +408,9 @@ box.addEventListener('click',ev=>{
  else if(hol[k])s='إجازة: '+hol[k];
  else if(isWk(d))s='عطلة نهاية الأسبوع';
  else{
-  const i=schoolDays.indexOf(k)+1;
+  const semDays=schoolDays.filter(x=>wSem[x]===wSem[k]),i=semDays.indexOf(k)+1;
   const st=ended(d)?'انتهى ✓':(k===key(today)?'اليوم · يُشطب 12:30 ظهراً':dTxt(days(today,d)));
-  s=`اليوم الدراسي ${i} من ${schoolDays.length} · الأسبوع ${weekNo[k]}${exOf(k)?' ('+exOf(k)+')':''} · ${st}`;
+  s=`اليوم الدراسي ${i} من ${semDays.length} (${wSem[k]==='s2'?'الفصل الثاني':'الفصل الأول'}) · الأسبوع ${weekNo[k]}${exOf(k)?' ('+exOf(k)+')':''} · ${st}`;
  }
  if(OCC[k])s+=' · '+OCC[k][0];
  $('iS').textContent=s;selK=k;drawInfoEvs();$('info').classList.add('show');
