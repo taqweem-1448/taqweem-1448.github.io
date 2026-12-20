@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF7,#101716);--card:light-dark(#FFFFFF,#18211F);--soft:light-dark(#EEF1EF,#1E2826);--line:light-dark(#D9DEDB,#2C3836);--ink:light-dark(#1F2A2E,#E7ECEA);--mut:light-dark(#5E6A6E,#9AA7A4);--acc:light-dark(#0E6E66,#4FBFB3);--acc2:light-dark(#E7F2F0,#163330);--hot:light-dark(#C2410C,#F59E5B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid var(--acc);padding-bottom:10px;margin-bottom:12px}
+header small{display:block;font-size:14px;font-weight:600;color:var(--acc)}
+h1{margin:0;font-size:clamp(36px,9vw,52px);line-height:1.1}
+.hij{font-size:14px;color:var(--mut);text-align:left}
+.nav{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.nav button{height:44px;min-width:44px;padding:0 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.nav .grow{flex:1}
+#st{font-size:13px;color:var(--mut)}
+</style>
+<div class="wrap">
+<header>
+  <div><small>مخطط 2027 — نسخة الموظفين</small><h1 id="mt">يناير</h1></div>
+  <div class="hij"><div id="mh"></div><div id="mn" style="font-weight:600;color:var(--ink)"></div></div>
+</header>
+<div class="nav">
+  <button id="prev" aria-label="الشهر السابق">→</button>
+  <button id="next" aria-label="الشهر التالي">←</button>
+  <span class="grow"></span>
+  <span id="st">جارٍ التحميل…</span>
+  <button id="today">اليوم</button>
+</div>
+
+<style>
+.wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd div{text-align:center;font-size:13px;font-weight:700;color:var(--acc)}
+.wd div:nth-child(n+6){color:var(--mut)}
+.grid{margin-top:6px;grid-auto-rows:minmax(74px,auto)}
+.d{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 6px;display:flex;flex-direction:column;gap:3px;text-align:start;min-height:74px}
+.d.we{background:var(--soft)}
+.d.now{border:2px solid var(--hot)}
+.d.sel{outline:2px solid var(--acc)}
+.d .n{display:flex;justify-content:space-between;align-items:baseline}
+.d b{font-size:19px}
+.d i{font-style:normal;font-size:11px;font-weight:600;color:var(--acc)}
+.d .tg{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.d .tg span{font-size:11px;line-height:1;padding:3px 5px;border-radius:5px;background:var(--acc2);color:var(--acc);font-weight:700}
+.d .ev{font-size:11px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:10px 0 18px}
+</style>
+<div class="wd"><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div></div>
+<div class="grid" id="grid"></div>
+<div class="leg"><span>اضغط على أي يوم لإضافة مهام وأحداث وصور</span><span>✓ المهام المنجزة · ● الأحداث · 🖼 الصور</span><span>الهجري حسب أم القرى</span><span>بياناتك محفوظة على هذا الجهاز وهذا المتصفح فقط</span></div>
+
+<style>
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h2{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.add{display:flex;gap:6px;margin-top:8px}
+.add input,.add textarea{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+.add button,.pbtn{height:44px;padding:0 14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
+ul.l{list-style:none;margin:0;padding:0}
+ul.l li{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line)}
+ul.l li span{flex:1;overflow-wrap:anywhere}
+ul.l li.dn span{text-decoration:line-through;color:var(--mut)}
+ul.l input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.x{width:36px;height:36px;color:var(--mut);font-size:18px;flex:none}
+.tm{font-weight:700;color:var(--acc);font-size:14px;flex:none;min-width:48px}
+textarea.nt{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;font-size:16px;resize:vertical}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+</style>
+<div class="mon">
+  <section class="box"><h2>أهداف الشهر</h2><ul class="l" id="mg"></ul>
+    <form class="add" data-k="goals"><input id="mgi" placeholder="أضف هدفاً" aria-label="هدف جديد"><button>إضافة</button></form></section>
+  <section class="box"><h2>مهام مهمة</h2><ul class="l" id="mk"></ul>
+    <form class="add" data-k="tasks"><input id="mki" placeholder="أضف مهمة" aria-label="مهمة جديدة"><button>إضافة</button></form></section>
+  <section class="box"><h2>ملاحظات الشهر</h2><textarea class="nt" id="mnote" placeholder="اكتب ملاحظاتك…" aria-label="ملاحظات الشهر"></textarea></section>
+</div>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#sheet.on{display:flex}
+.pan{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 16px 28px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:-14px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.ph h3{margin:0;font-size:26px;line-height:1.2}
+.ph p{margin:2px 0 0;color:var(--acc);font-weight:600;font-size:14px}
+.ph .x{background:var(--soft);border-radius:10px;width:44px;height:44px}
+.pan .box{margin-top:12px}
+.ev2{display:flex;gap:6px;margin-top:8px}
+.ev2 input[type=time]{flex:0 0 112px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 6px;font-size:16px}
+.ev2 input[type=text]{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+.ev2 button{height:44px;padding:0 14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
+.ph2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.ph2 figure{margin:0;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--soft)}
+.ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.ph2 .del{position:absolute;top:4px;inset-inline-start:4px;background:rgb(0 0 0/.6);color:#fff;border-radius:7px;font-size:12px;padding:5px 8px;font-weight:700}
+.ph2 .del.cf{background:#B91C1C}
+label.up{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:8px;border:2px dashed var(--acc);border-radius:10px;color:var(--acc);font-weight:700;cursor:pointer}
+label.up input{position:absolute;opacity:0;width:1px;height:1px}
+#big{position:fixed;inset:0;background:rgb(0 0 0/.9);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+#big.on{display:flex}
+#big img{max-width:100%;max-height:100%;border-radius:8px}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="pan">
+    <div class="ph"><div><h3 id="dt"></h3><p id="dh"></p></div><button class="x" id="cls" aria-label="إغلاق">✕</button></div>
+    <section class="box"><h2>المهام</h2><ul class="l" id="dk"></ul>
+      <form class="add" id="dkf"><input id="dki" placeholder="مهمة جديدة لهذا اليوم" aria-label="مهمة جديدة لهذا اليوم"><button>إضافة</button></form></section>
+    <section class="box"><h2>الأحداث والمواعيد</h2><ul class="l" id="de"></ul>
+      <form class="ev2" id="def"><input type="time" id="det" aria-label="الوقت"><input type="text" id="dei" placeholder="اجتماع، موعد…" aria-label="عنوان الحدث"><button>إضافة</button></form></section>
+    <section class="box"><h2>الصور</h2><div class="ph2" id="dp"></div>
+      <label class="up" id="upl"><input type="file" id="dpf" accept="image/*" multiple><span id="upt">＋ إضافة صور</span></label></section>
+    <section class="box"><h2>ملاحظة اليوم</h2><textarea class="nt" id="dn" placeholder="اكتب ملاحظتك…" aria-label="ملاحظة اليوم"></textarea></section>
+  </div>
+</div>
+<div id="big"><img id="bigi" alt="صورة مكبرة"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const key=(m,d)=>`2027-${p2(m+1)}-${p2(d)}`;
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let hF,hDF;
+try{hF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+const hParts=dt=>{if(!hF)return null;const o={};for(const p of hF.formatToParts(dt))o[p.type]=p.value;return o};
+const hDay=dt=>hParts(dt)?.day||'';
+
+const now=new Date();
+let M=now.getFullYear()===2027?now.getMonth():0;
+let open=null;
+const days={}, months={};
+let db=null, assets=null, loaded=false, ro=false;
+const st=t=>$('st').textContent=t;
+
+function renderMonth(){
+  $('mt').textContent=MN[M];
+  $('mn').textContent=`الشهر ${M+1} من 12`;
+  const a=hParts(new Date(2027,M,1)), b=hParts(new Date(2027,M+1,0));
+  $('mh').textContent=a?(a.month===b.month?`${a.month} ${a.year}هـ`:`${a.month} – ${b.month} ${b.year}هـ`):'';
+  const first=new Date(2027,M,1).getDay(), n=new Date(2027,M+1,0).getDate();
+  let h='';
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(2027,M,d), k=key(M,d), x=days[k]||{}, wd=dt.getDay();
+    const t=x.tasks||[], e=x.events||[], p=x.photos||[];
+    let tg='';
+    if(t.length)tg+=`<span>✓ ${t.filter(q=>q.d).length}/${t.length}</span>`;
+    if(e.length)tg+=`<span>● ${e.length}</span>`;
+    if(p.length)tg+=`<span>🖼 ${p.length}</span>`;
+    if(x.note)tg+='<span>✎</span>';
+    const fe=e.length?[...e].sort((a,b)=>(a.tm||'').localeCompare(b.tm||''))[0]:null;
+    const isNow=dt.toDateString()===now.toDateString();
+    h+=`<button class="d${wd>=5?' we':''}${isNow?' now':''}${open===k?' sel':''}" data-k="${k}" aria-label="${DN[wd]} ${d} ${MN[M]}"><div class="n"><b>${d}</b><i>${esc(hDay(dt))}</i></div>${fe?`<div class="ev">${esc(fe.t)}</div>`:''}<div class="tg">${tg}</div></button>`;
+  }
+  $('grid').innerHTML=h;
+  $('prev').disabled=M===0; $('next').disabled=M===11;
+  $('prev').style.opacity=M===0?.4:1; $('next').style.opacity=M===11?.4:1;
+  renderMonthBoxes();
+}
+
+function mkey(){return `2027-${p2(M+1)}`}
+function renderMonthBoxes(){
+  const x=months[mkey()]||{};
+  const g=x.goals||[], t=x.tasks||[];
+  $('mg').innerHTML=g.length?g.map(q=>`<li data-id="${esc(q.id)}"><span>${esc(q.t)}</span><button class="x" data-del="goals" aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد أهداف بعد</li>';
+  $('mk').innerHTML=t.length?t.map(q=>`<li data-id="${esc(q.id)}" class="${q.d?'dn':''}"><input type="checkbox" data-tg="tasks" ${q.d?'checked':''} aria-label="منجزة"><span>${esc(q.t)}</span><button class="x" data-del="tasks" aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد مهام بعد</li>';
+  if(document.activeElement!==$('mnote'))$('mnote').value=x.note||'';
+}
+
+function renderDay(){
+  if(!open)return;
+  const [,mm,dd]=open.split('-').map(Number), dt=new Date(2027,mm-1,dd), x=days[open]||{};
+  $('dt').textContent=`${DN[dt.getDay()]} ${dd} ${MN[mm-1]} 2027`;
+  const h=hParts(dt); $('dh').textContent=h?`${h.day} ${h.month} ${h.year}هـ`:'';
+  const t=x.tasks||[], e=[...(x.events||[])].sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99')), p=x.photos||[];
+  $('dk').innerHTML=t.length?t.map(q=>`<li data-id="${esc(q.id)}" class="${q.d?'dn':''}"><input type="checkbox" ${q.d?'checked':''} aria-label="منجزة"><span>${esc(q.t)}</span><button class="x" data-del aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد مهام لهذا اليوم</li>';
+  $('de').innerHTML=e.length?e.map(q=>`<li data-id="${esc(q.id)}"><span class="tm">${esc(fmtT(q.tm))}</span><span>${esc(q.t)}</span><button class="x" data-del aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد أحداث</li>';
+  $('dp').innerHTML=p.map(q=>`<figure data-id="${esc(q.id)}"><img src="${purl(q.id)}" alt="صورة"><button class="del" aria-label="حذف الصورة">حذف</button></figure>`).join('');
+  if(document.activeElement!==$('dn'))$('dn').value=x.note||'';
+  const off=!db; for(const id of['dki','dei','det','dn','dpf'])$(id).disabled=off||ro;
+  $('upl').style.display=(assets&&!ro)?'':'none';
+}
+function fmtT(t){if(!t)return'—';const[h,m]=t.split(':').map(Number);const s=h<12?'ص':'م';return `${((h+11)%12)+1}:${p2(m)} ${s}`}
+
+/* writes: one at a time per doc */
+const q={};
+function save(col,k,obj){
+  if(!db||ro)return;
+  const path=`${col}/${k}`;
+  q[path]=(q[path]||Promise.resolve()).then(()=>put('docs',path,obj)).catch(err=>{
+    if(err?.code==='invalid_argument'){ro=true;st('للعرض فقط');}
+    else if(err?.code==='quota_exceeded')st('امتلأت مساحة الحفظ');
+    else st('تعذّر الحفظ، حاول مرة أخرى');
+  });
+}
+function editDay(fn){const x=structuredClone(days[open]||{});x.tasks??=[];x.events??=[];x.photos??=[];x.note??='';fn(x);days[open]=x;save('days',open,x);renderDay();renderMonth();}
+function editMonth(fn){const k=mkey();const x=structuredClone(months[k]||{});x.goals??=[];x.tasks??=[];x.note??='';fn(x);months[k]=x;save('months',k,x);renderMonthBoxes();}
+
+/* events */
+$('prev').onclick=()=>{if(M>0){M--;renderMonth();}};
+$('next').onclick=()=>{if(M<11){M++;renderMonth();}};
+$('today').onclick=()=>{if(now.getFullYear()===2027){M=now.getMonth();renderMonth();openDay(key(M,now.getDate()));}else{M=0;renderMonth();}};
+$('grid').onclick=e=>{const b=e.target.closest('.d');if(b)openDay(b.dataset.k)};
+function openDay(k){if(!loaded&&db)return st('انتظر حتى يكتمل التحميل…');open=k;$('sheet').classList.add('on');renderDay();renderMonth();}
+function closeDay(){$('sheet').classList.remove('on');open=null;renderMonth();}
+$('cls').onclick=closeDay;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeDay()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('big').classList.contains('on'))$('big').classList.remove('on');else if(open)closeDay();}});
+
+document.querySelectorAll('form.add[data-k]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t||!db||!loaded)return;const k=f.dataset.k;editMonth(x=>x[k].push({id:uid(),t,d:false}));i.value='';});
+document.querySelector('.mon').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('li').dataset.id,k=b.dataset.del;editMonth(x=>x[k]=x[k].filter(q=>q.id!==id));});
+document.querySelector('.mon').addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(!c)return;const id=c.closest('li').dataset.id;editMonth(x=>{const t=x.tasks.find(q=>q.id===id);if(t)t.d=c.checked});});
+let mt;$('mnote').oninput=()=>{clearTimeout(mt);mt=setTimeout(()=>{if(loaded)editMonth(x=>x.note=$('mnote').value)},800)};
+
+$('dkf').onsubmit=e=>{e.preventDefault();const t=$('dki').value.trim();if(!t)return;editDay(x=>x.tasks.push({id:uid(),t,d:false}));$('dki').value='';$('dki').focus();};
+$('dk').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const id=e.target.closest('li').dataset.id;editDay(x=>{const t=x.tasks.find(q=>q.id===id);if(t)t.d=e.target.checked});});
+$('dk').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('li').dataset.id;editDay(x=>x.tasks=x.tasks.filter(q=>q.id!==id));});
+$('def').onsubmit=e=>{e.preventDefault();const t=$('dei').value.trim();if(!t)return;const tm=$('det').value;editDay(x=>x.events.push({id:uid(),t,tm}));$('dei').value='';$('det').value='';};
+$('de').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('li').dataset.id;editDay(x=>x.events=x.events.filter(q=>q.id!==id));});
+let dt2;$('dn').oninput=()=>{clearTimeout(dt2);const k=open;dt2=setTimeout(()=>{if(open===k)editDay(x=>x.note=$('dn').value)},800)};
+
+$('dp').addEventListener('click',async e=>{
+  const fig=e.target.closest('figure');if(!fig)return;
+  const del=e.target.closest('.del');
+  if(!del){$('bigi').src=fig.querySelector('img').src;$('big').classList.add('on');return;}
+  if(!del.classList.contains('cf')){del.classList.add('cf');del.textContent='تأكيد الحذف؟';setTimeout(()=>{del.classList.remove('cf');del.textContent='حذف'},3000);return;}
+  const id=fig.dataset.id;
+  editDay(x=>x.photos=x.photos.filter(q=>q.id!==id));
+  try{await assets?.delete(id)}catch(_){}
+});
+$('big').onclick=()=>$('big').classList.remove('on');
+
+async function shrink(f){
+  try{
+    if(!/^image\/(jpeg|png|webp)/.test(f.type)||f.size<600000)return f;
+    const bm=await createImageBitmap(f), s=Math.min(1,1600/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);
+    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+    return b&&b.size<f.size?b:f;
+  }catch(_){return f}
+}
+$('dpf').onchange=async()=>{
+  const fs=[...$('dpf').files];$('dpf').value='';if(!fs.length||!assets||!open)return;
+  const k=open;let i=0;
+  for(const f of fs){
+    i++;$('upt').textContent=`جارٍ رفع ${i} من ${fs.length}…`;
+    try{const r=await assets.upload(await shrink(f));const cur=open;open=k;editDay(x=>x.photos.push({id:r.id}));open=cur;if(open)renderDay();}
+    catch(err){st(err?.message||'تعذّر رفع الصورة');}
+  }
+  $('upt').textContent='＋ إضافة صور';
+};
+
+renderMonth();
+
+/* local store (IndexedDB) */
+let idb=null;
+const urls={};
+function tx(n,m){return idb.transaction(n,m).objectStore(n)}
+function req(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function put(n,k,v){return req(tx(n,'readwrite').put(v,k))}
+function purl(id){
+  if(urls[id])return urls[id];
+  urls[id]='';
+  req(tx('photos','readonly').get(id)).then(b=>{if(b){urls[id]=URL.createObjectURL(b);renderDay();}}).catch(()=>{});
+  return '';
+}
+(async()=>{
+  try{
+    idb=await new Promise((ok,no)=>{const r=indexedDB.open('planner2027',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('photos');};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+    const st0=tx('docs','readonly');
+    const [ks,vs]=await Promise.all([req(st0.getAllKeys()),req(st0.getAll())]);
+    ks.forEach((k,i)=>{const [c,id]=k.split('/');(c==='days'?days:months)[id]=vs[i];});
+    db={};
+    assets={
+      upload:async b=>{const id=uid();await put('photos',id,b);return {id};},
+      delete:async id=>{await req(tx('photos','readwrite').delete(id));if(urls[id])URL.revokeObjectURL(urls[id]);delete urls[id];}
+    };
+    try{await navigator.storage?.persist?.()}catch(_){}
+    loaded=true;st('محفوظ تلقائياً');
+    renderMonth();renderDay();
+  }catch(e){st('الحفظ غير متاح في هذا المتصفح');}
+})();
+}
+</script>
+</body>
+</html>
