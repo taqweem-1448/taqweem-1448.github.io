@@ -2,7 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3f4d">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التقويم الدراسي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <title>التقويم الدراسي 1448هـ — تعليم الرياض</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@700;800&display=swap">
@@ -609,6 +618,54 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',asy
   msg.textContent=e?.code==='declined'?'أُلغي التنزيل.':e?.code==='host_unavailable'?'التطبيق لا يدعم حفظ الملفات، افتح الصفحة من المتصفح.':e?.message==='load'?'تعذّر تحميل أداة PDF، تأكد من الاتصال وحاول مرة أخرى.':'تعذّر التنزيل، حاول مرة أخرى.';
  }
 }));
+}
+</script>
+<style>
+#tabbar,#keySheet{display:none}
+header{padding-top:calc(28px + env(safe-area-inset-top))!important}
+@media (max-width:700px){
+ .tools{display:none}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ #tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ #tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;border-radius:12px;padding:4px 0}
+ #tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #tabbar button[aria-pressed=true]{color:var(--teal);background:var(--teal2)}
+ #tabbar .tday{color:var(--hol)}
+ #keySheet.on{display:flex;position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.45);align-items:flex-end}
+ #keySheet .kp{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));position:relative}
+ #keySheet h2{font-size:22px;margin-bottom:14px}
+ #keySheet .key{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px;color:var(--ink)}
+ #keyX{position:absolute;top:12px;left:12px;width:44px;height:44px;border:0;border-radius:22px;background:var(--wk);color:var(--ink);font-size:20px}
+ #keyDl{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--hol);color:#fff;font-weight:700;font-size:16px}
+}
+</style>
+<nav id="tabbar" aria-label="التنقل">
+ <button data-t="goToday" class="tday" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>اليوم</button>
+ <button data-t="vS1" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13v4"/></svg>الفصل الأول</button>
+ <button data-t="vS2" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M10 13h4l-4 4h4"/></svg>الفصل الثاني</button>
+ <button data-t="vAll" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>العام</button>
+ <button data-t="key" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>الدليل</button>
+</nav>
+<div id="keySheet" role="dialog" aria-modal="true" aria-label="دليل الألوان"><div class="kp">
+ <button id="keyX" aria-label="إغلاق">×</button>
+ <h2>دليل الألوان</h2>
+ <div class="key" id="keyBox"></div>
+ <button id="keyDl" hidden>تنزيل التقويم PDF</button>
+</div></div>
+<script>
+{
+const $=i=>document.getElementById(i), tb=$('tabbar'), ks=$('keySheet');
+$('keyBox').innerHTML=document.querySelector('.tools .key').innerHTML;
+const sync=()=>{for(const b of tb.querySelectorAll('button[data-t^=v]'))b.setAttribute('aria-pressed',$(b.dataset.t).getAttribute('aria-pressed'));$('keyDl').hidden=$('dl').hidden;};
+new MutationObserver(sync).observe(document.querySelector('.tools .seg'),{attributes:true,subtree:true,attributeFilter:['aria-pressed','hidden']});
+sync();
+tb.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t==='key'){ks.classList.add('on');return;}
+ $(b.dataset.t).click();if(b.dataset.t!=='goToday')document.querySelector('main').scrollIntoView({behavior:'smooth'});};
+$('keyX').onclick=()=>ks.classList.remove('on');
+ks.onclick=e=>{if(e.target===ks)ks.classList.remove('on')};
+$('keyDl').onclick=()=>{ks.classList.remove('on');$('dl').click()};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 }
 </script>
 </body>
