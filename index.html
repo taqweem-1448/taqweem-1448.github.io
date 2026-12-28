@@ -139,6 +139,14 @@ main{padding:22px 0 10px}
 .wkc.ex .pill{background:#f2b134;color:#10232a}
 .wkc .exl{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:light-dark(#8a5a00,#f2b134)}
 .d.exd:not(.hol){background:light-dark(#fff1cc,#3a3010);border-color:#f2b134}
+.d u{text-decoration:none;font-size:11px;font-weight:700;color:light-dark(#8a5a00,#f2b134);line-height:1.2}
+.xt{margin-top:10px;border:1px solid #f2b134;border-radius:12px;overflow:hidden;background:var(--card);font-size:13px}
+.xr{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;padding:8px 10px;align-items:center;border-top:1px solid var(--line);line-height:1.35}
+.xr small{display:block;font-size:11px;color:var(--mute)}
+.xh{background:light-dark(#fff1cc,#3a3010);border-top:0;font-weight:700;color:light-dark(#6b4600,#f2b134);padding-block:6px}
+.xn{background:light-dark(#fff8e6,#2a2410)}.xp{opacity:.5}
+#exTb .xt{margin:0 0 30px;border-radius:14px;box-shadow:var(--sh);font-size:15px}#exTb .xr{padding:12px 16px}#exTb .xr small{font-size:13px}
+@media(max-width:700px){#exTb .xt{font-size:14px}#exTb .xr{padding:10px 12px}}
 .band{grid-column:1/-1;background:var(--holbg);box-shadow:var(--sh);border:1px dashed var(--hol);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
 .band b{font-family:Tajawal,sans-serif;font-size:19px;color:var(--hol)}
 .band span{font-size:14px;color:var(--mute)}
@@ -246,19 +254,28 @@ section.ev h2{font-size:30px;margin-bottom:14px}
 </style>
 <section class="ev">
  <div class="wrap">
+  <div id="exSec"><h2>جدول الاختبارات الختامية</h2>
+  <p class="note" style="margin:0 0 12px">المرحلة المتوسطة، مجمع الأمير متعب بن عبدالعزيز التعليمي. يبدأ الاختبار الساعة 7:30 صباحاً (الفترة الأولى).</p>
+  <div id="exTb"></div></div>
   <h2>مواعيد العام الدراسي</h2>
   <ul class="tl" id="tl"></ul>
   <h2 style="margin-top:30px">أحداث المدرسة القادمة</h2>
   <p class="note" id="evHint" style="margin:0 0 12px">اضغط على أي يوم في التقويم ثم "إضافة حدث" لتسجيل اجتماع أو نشاط أو اختبار قصير.</p>
   <ul class="tl" id="evList"></ul>
-  <p class="note">المواعيد من التقويم الدراسي المعتمد من وزارة التعليم، والإجازات الإضافية الأربع حسب إعلان تعليم الرياض. التواريخ الهجرية ومواعيد الإجازات والمناسبات ومواعيد الرواتب مطابقة للتقويم الهجري 1448هـ المرفق (تصميم أ. خالد الرفاعي)، وأيام العيد مرتبطة برؤية الهلال. يُشطب اليوم تلقائياً بعد نهاية الدوام الساعة 12:30 ظهراً بتوقيت الرياض. اختبارات نهاية الفصل في الأسبوع 19 من كل فصل.</p>
+  <p class="note">المواعيد من التقويم الدراسي المعتمد من وزارة التعليم، والإجازات الإضافية الأربع حسب إعلان تعليم الرياض. التواريخ الهجرية ومواعيد الإجازات والمناسبات ومواعيد الرواتب مطابقة للتقويم الهجري 1448هـ المرفق (تصميم أ. خالد الرفاعي)، وأيام العيد مرتبطة برؤية الهلال. يُشطب اليوم تلقائياً بعد نهاية الدوام الساعة 12:30 ظهراً بتوقيت الرياض. جدول اختبارات الفصل الأول خاص بالمرحلة المتوسطة في مجمع الأمير متعب بن عبدالعزيز التعليمي، واختبارات نهاية الفصل الثاني في الأسبوع 19.</p>
  </div>
 </section>
 
 <script>
 {
-let EXAMS={'s1-19':'اختبارات نهاية الفصل الأول','s2-19':'اختبارات نهاية الفصل الثاني'};
-const EXN={s1:'اختبارات نهاية الفصل الأول',s2:'اختبارات نهاية الفصل الثاني'};
+let EXAMS={'s1-18':'بداية الاختبارات الختامية','s1-19':'الاختبارات الختامية للفصل الأول','s2-19':'اختبارات نهاية الفصل الثاني'};
+// جدول الاختبارات الختامية: التاريخ ← [الأول، الثاني، الثالث المتوسط]
+const EXD={
+ '2026-12-31':['اللغة الإنجليزية','علوم','اللغة الإنجليزية'],
+ '2027-01-03':['رياضيات','رياضيات','رياضيات (مركزي)'],
+ '2027-01-04':['علوم','لغتي','لغتي (مركزي)'],
+ '2027-01-05':['لغتي','اللغة الإنجليزية','علوم (مركزي)']};
+const GR=['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'];
 const ETYPES={meet:['اجتماع','#3d6fb6'],act:['نشاط','#2e9b3a'],quiz:['اختبار قصير','#d99a12'],visit:['زيارة','#8e5bb5'],other:['أخرى','#62777c']};
 let EV={},DB=null,canW=true;
 const dTxt=n=>n===0?'اليوم':n===1?'غداً':n===2?'بعد يومين':'بعد '+n+(n<=10?' أيام':' يوماً');
@@ -322,12 +339,18 @@ const schoolDays=[];for(let d=new Date(s0);d<=s1;d=addD(d,1))if(isSchool(d))scho
 const weekNo={},wSem={},wTot={s1:0,s2:0};
 for(let w=new Date(s0);w<=s1;w=addD(w,7)){const sm=w<parse(S2)?'s1':'s2';let has=false;for(let i=0;i<7;i++)if(isSchool(addD(w,i)))has=true;if(has){const n=++wTot[sm];for(let i=0;i<7;i++){weekNo[key(addD(w,i))]=n;wSem[key(addD(w,i))]=sm}}}
 const exOf=k=>EXAMS[wSem[k]+'-'+weekNo[k]];
+const isEx=k=>wSem[k]==='s1'?!!EXD[k]:!!(exOf(k)&&isSchool(parse(k)));
+const EXR=(()=>{const a=Object.keys(EXD),b=schoolDays.filter(k=>wSem[k]==='s2'&&exOf(k));return[{n:'الاختبارات الختامية للفصل الأول',a:a[0],b:a[a.length-1],d:a.length},{n:'اختبارات نهاية الفصل الثاني (الأسبوع 19)',a:b[0],b:b[b.length-1],d:b.length}]})();
 
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 const box=$('months');
 const sh=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'});
 const hjs=d=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'short'}).format(d).replace(/هـ/,'').trim()}catch(e){return ''}};
 
+function exTable(ks){
+ if(!ks.length)return'';
+ return `<div class="xt"><div class="xr xh"><span>اليوم</span><span>الأول</span><span>الثاني</span><span>الثالث</span></div>${ks.map(k=>{const d=parse(k);return `<div class="xr${ended(d)?' xp':key(today)===k?' xn':''}"><span><b>${DN[d.getDay()]}</b><small>${hjs(d)} · ${sh.format(d)}</small></span>${EXD[k].map(x=>`<span>${x}</span>`).join('')}</div>`}).join('')}</div>`;
+}
 function render(){
  const tk=key(today);
  let html='',band=null,s2done=false;
@@ -354,9 +377,9 @@ function render(){
   const pill=past?'انتهى ✓':(inW?'الأسبوع الحالي':(today<w?(n=>n===1?'الأسبوع القادم':n===2?'بعد أسبوعين':'بعد '+n+(n<=10?' أسابيع':' أسبوعاً'))(Math.ceil(days(today,w)/7)):''));
   const hn=[...new Set(wd.map(d=>hol[key(d)]).filter(Boolean))].concat(wd.filter(d=>OCC[key(d)]).map(d=>`<span class="o">${OCC[key(d)][0]} (${DN[d.getDay()]})</span>`)).concat(wd.flatMap(d=>(EV[key(d)]||[]).map(e=>`<span class="e"><i style="background:${ETYPES[e.type]?.[1]||'#62777c'}"></i>${DN[d.getDay()]}${e.time?' '+esc(e.time):''}: ${esc(e.title)}</span>`)));
   const cells=wd.map((d,i)=>{const k=key(d),h=hol[k],done=isSchool(d)&&ended(d),evs=EV[k]||[];
-   let c='d';if(h)c+=' hol';if(ex&&isSchool(d))c+=' exd';if(done)c+=' done';if(k===tk)c+=' now';const oc=OCC[k];if(oc)c+=' occ';
-   return `<button class="${c}" ${oc?`style="--oc:${oc[1]}" title="${oc[0]}"`:''} data-k="${k}" aria-label="${gFull.format(d)}${done?'، انتهى':''}">${oc?`<i class="dot" style="background:${oc[1]}"></i>`:''}${evs.length?`<span class="ev-b" style="background:${ETYPES[evs[0].type]?.[1]||'#62777c'}">${evs.length}</span>`:''}<em>${DN[i]}</em><b>${d.getDate()}</b><small>${hjs(d)}</small></button>`}).join('');
-  html+=`<div class="wkc ${sem} ${cls}"><div class="hd"><div><h3>الأسبوع ${n}</h3>${ex?`<span class="exl">${ex}</span>`:''}<div class="rg">${sh.format(w)} – ${sh.format(addD(w,4))} · ${hjs(w)} – ${hjs(addD(w,4))}</div></div><span class="pill">${pill}</span></div><div class="days">${cells}</div>${hn.length?`<div class="hn">${hn.join(' · ')}</div>`:''}<div class="wbar"><i style="width:${Math.round(dn/sc.length*100)}%"></i></div></div>`;
+   let c='d';if(h)c+=' hol';if(isEx(k))c+=' exd';if(done)c+=' done';if(k===tk)c+=' now';const oc=OCC[k];if(oc)c+=' occ';
+   return `<button class="${c}" ${oc?`style="--oc:${oc[1]}" title="${oc[0]}"`:''} data-k="${k}" aria-label="${gFull.format(d)}${done?'، انتهى':''}">${oc?`<i class="dot" style="background:${oc[1]}"></i>`:''}${evs.length?`<span class="ev-b" style="background:${ETYPES[evs[0].type]?.[1]||'#62777c'}">${evs.length}</span>`:''}<em>${DN[i]}</em><b>${d.getDate()}</b><small>${hjs(d)}</small>${isEx(k)?'<u>اختبار</u>':''}</button>`}).join('');
+  html+=`<div class="wkc ${sem} ${cls}"><div class="hd"><div><h3>الأسبوع ${n}</h3>${ex?`<span class="exl">${ex}</span>`:''}<div class="rg">${sh.format(w)} – ${sh.format(addD(w,4))} · ${hjs(w)} – ${hjs(addD(w,4))}</div></div><span class="pill">${pill}</span></div><div class="days">${cells}</div>${exTable(wd.map(key).filter(k=>EXD[k]))}${hn.length?`<div class="hn">${hn.join(' · ')}</div>`:''}<div class="wbar"><i style="width:${Math.round(dn/sc.length*100)}%"></i></div></div>`;
  }
  flush();
  box.innerHTML=html;
@@ -374,10 +397,11 @@ function render(){
  else if(today>s1){$('week').textContent='—';$('semTxt').textContent='انتهى العام الدراسي'}
  else if(hol[tk]){$('week').textContent=w||'—';$('semTxt').textContent=hol[tk]}
  else{$('week').textContent=w||'—';$('semTxt').textContent=`من ${wTot[today<parse(S2)?'s1':'s2']} أسبوعاً · `+(today<parse(S2)?'الفصل الأول':'الفصل الثاني')}
- const exs=Object.keys(EXAMS).map(x=>{const ds=schoolDays.filter(k=>wSem[k]+'-'+weekNo[k]===x);return{n:EXAMS[x],a:parse(ds[0]),b:parse(ds[ds.length-1])}}).filter(e=>e.a).sort((x,y)=>x.a-y.a).find(e=>!ended(e.b));
+ const exs=EXR.find(e=>!ended(parse(e.b)));
  if(!exs){$('exN').textContent='انتهت';$('exTxt').textContent=''}
- else if(exs.a<=today){$('exN').textContent='الآن';$('exTxt').textContent=exs.n}
- else{$('exN').textContent=days(today,exs.a)+' يوم';$('exTxt').textContent='تبدأ '+gFull.format(exs.a)}
+ else if(parse(exs.a)<=today){$('exN').textContent='الآن';$('exTxt').textContent=exs.n}
+ else{const n=days(today,parse(exs.a));$('exN').textContent=n===1?'غداً':n===2?'يومان':n+(n<=10?' أيام':' يوماً');$('exTxt').textContent='تبدأ '+gFull.format(parse(exs.a))}
+ $('exTb').innerHTML=exTable(Object.keys(EXD));$('exSec').hidden=ended(parse(EXR[0].b));
  const sl=SAL.map(parse).find(d=>d>=today);
  if(sl){const n=days(today,sl);$('salN').textContent=n?n+' يوم':'اليوم';$('salTxt').textContent=gFull.format(sl)}else{$('salN').textContent='—'}
  const nx=EVENTS.find(e=>e.t==='h'&&parse(e.a)>today);
@@ -387,9 +411,9 @@ function render(){
  else{$('nextN').textContent='الصيفية';$('nextTxt').textContent='بعد آخر يوم دراسي'}
 
  // الخط الزمني
- const exEv=Object.keys(EXAMS).map(x=>{const ds=schoolDays.filter(k=>wSem[k]+'-'+weekNo[k]===x);if(!ds.length)return null;const[sm,wn]=x.split('-');return{n:EXAMS[x]+' (الأسبوع '+wn+(sm==='s2'?' – الفصل الثاني':' – الفصل الأول')+')',a:ds[0],b:ds[ds.length-1],t:'ex'}}).filter(Boolean);
+ const exEv=EXR.map(e=>({...e,t:'ex'}));
  $('tl').innerHTML=EVENTS.concat(exEv).sort((x,y)=>x.a<y.a?-1:x.a>y.a?1:0).map(e=>{
-  const a=parse(e.a),b=parse(e.b),n=days(a,b)+1,past=b<today;
+  const a=parse(e.a),b=parse(e.b),n=e.d||days(a,b)+1,past=b<today;
   const when=e.a===e.b?gFull.format(a)+' · '+hijFullS(a):`من ${gFull.format(a)} إلى ${gFull.format(b)}`;
   return `<li class="${e.t==='st'?'st':(e.t==='ex'?'ex':'')} ${past?'past':''}"><i></i><div><strong>${esc(e.n)}</strong><span>${when}</span></div><div class="len">${e.t!=='st'?n+(n>2&&n<11?' أيام':' يوم'):''}</div></li>`;
  }).join('');
@@ -419,7 +443,7 @@ box.addEventListener('click',ev=>{
  else{
   const semDays=schoolDays.filter(x=>wSem[x]===wSem[k]),i=semDays.indexOf(k)+1;
   const st=ended(d)?'انتهى ✓':(k===key(today)?'اليوم · يُشطب 12:30 ظهراً':dTxt(days(today,d)));
-  s=`اليوم الدراسي ${i} من ${semDays.length} (${wSem[k]==='s2'?'الفصل الثاني':'الفصل الأول'}) · الأسبوع ${weekNo[k]}${exOf(k)?' ('+exOf(k)+')':''} · ${st}`;
+  s=`اليوم الدراسي ${i} من ${semDays.length} (${wSem[k]==='s2'?'الفصل الثاني':'الفصل الأول'}) · الأسبوع ${weekNo[k]}${isEx(k)?' · اختبارات ختامية'+(EXD[k]?' الساعة 7:30 صباحاً':''):''} · ${st}`;
  }
  if(OCC[k])s+=' · '+OCC[k][0];
  $('iS').textContent=s;selK=k;drawInfoEvs();$('info').classList.add('show');
@@ -427,7 +451,7 @@ box.addEventListener('click',ev=>{
 let selK=null;
 function drawInfoEvs(){
  const evs=EV[selK]||[];
- $('iEvs').innerHTML=evs.map(e=>`<li><i style="background:${ETYPES[e.type]?.[1]||'#62777c'}"></i><span><b style="font-size:15px">${esc(e.title)}</b>${e.time?' · '+esc(e.time):''}${e.note?'<br>'+esc(e.note):''}</span>${DB&&canW?`<button data-ed="${esc(e.id)}">تعديل</button>`:''}</li>`).join('');
+ $('iEvs').innerHTML=(EXD[selK]||[]).map((x,i)=>`<li><i style="background:#f2b134"></i><span>${GR[i]}: <b style="font-size:15px">${x}</b></span></li>`).join('')+evs.map(e=>`<li><i style="background:${ETYPES[e.type]?.[1]||'#62777c'}"></i><span><b style="font-size:15px">${esc(e.title)}</b>${e.time?' · '+esc(e.time):''}${e.note?'<br>'+esc(e.note):''}</span>${DB&&canW?`<button data-ed="${esc(e.id)}">تعديل</button>`:''}</li>`).join('');
  $('iAdd').hidden=!(DB&&canW);
 }
 $('iEvs').addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(!b)return;const e=(EV[selK]||[]).find(x=>x.id===b.dataset.ed);if(e)openEv(selK,e)});
@@ -516,6 +540,7 @@ function rowsFor(sem){
   }
   flush();
   const notes=[...new Set(wd.map(d=>hol[key(d)]).filter(Boolean))].concat(wd.filter(d=>OCC[key(d)]).map(d=>OCC[key(d)][0]+' ('+DN[d.getDay()]+')')).concat(wd.flatMap(d=>(EV[key(d)]||[]).map(e=>DN[d.getDay()]+': '+e.title+(e.time?' '+e.time:''))));
+  const xs=wd.filter(d=>EXD[key(d)]);if(xs.length)notes.unshift('اختبارات ختامية: '+(xs.length>1?DN[xs[0].getDay()]+' – '+DN[xs[xs.length-1].getDay()]:DN[xs[0].getDay()]));
   out.push({t:'w',n:weekNo[key(w)],wd,ex:exOf(key(w)),notes});
  }
  flush();
@@ -569,7 +594,7 @@ function drawPage(sem,strike){
   x-=cw.wk;
   for(const d of rw.wd){
    const k=key(d),h=hol[k],oc=OCC[k],sch=isSchool(d);
-   c.fillStyle=h?(EID[k]?EB:HB):(rw.ex&&sch?XB:'#fff');c.fillRect(x-cw.day,y,cw.day,rh);
+   c.fillStyle=h?(EID[k]?EB:HB):(isEx(k)?XB:'#fff');c.fillRect(x-cw.day,y,cw.day,rh);
    c.fillStyle=h?HOL:'#10232a';c.font='700 22px '+F;c.textAlign='center';
    c.fillText(sh.format(d),x-cw.day/2,y+rh/2-11);
    c.fillStyle=MU;c.font='500 16px '+F;c.fillText(hjl(d),x-cw.day/2,y+rh/2+15);
@@ -589,7 +614,7 @@ function drawPage(sem,strike){
  }
  // التذييل
  const fy=H-80;
- const lg=[[HB,'إجازة'],[EB,'أيام العيد'],[XB,'أسبوع الاختبارات'],['#0e9aa7','اليوم الوطني'],['#8e2a2a','يوم التأسيس'],['#2e9b3a','يوم العلم'],['#7a7a7a','الرواتب']];
+ const lg=[[HB,'إجازة'],[EB,'أيام العيد'],[XB,'أيام الاختبارات'],['#0e9aa7','اليوم الوطني'],['#8e2a2a','يوم التأسيس'],['#2e9b3a','يوم العلم'],['#7a7a7a','الرواتب']];
  c.font='500 17px '+F;c.textAlign='right';let lx=W-50;
  for(const[col,l]of lg){c.fillStyle=col;c.fillRect(lx-22,fy-11,22,22);c.strokeStyle=LN;c.strokeRect(lx-22,fy-11,22,22);c.fillStyle='#10232a';c.fillText(l,lx-30,fy);lx-=c.measureText(l).width+62}
  c.fillStyle=MU;c.font='400 15px '+F;
