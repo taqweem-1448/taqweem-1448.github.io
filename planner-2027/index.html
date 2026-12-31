@@ -80,19 +80,11 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 .d .tg span{white-space:nowrap;font-size:clamp(9px,2.6vw,11px);line-height:1;padding:3px 5px;border-radius:5px;background:var(--acc2);color:var(--acc);font-weight:700}
 .d .ev{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:10px 0 18px}
-.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 </style>
 <div id="vMonth" hidden>
   <div class="wd"><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div></div>
   <div class="grid" id="grid"></div>
   <div class="leg"><span>اضغط على أي يوم لفتحه</span><span>✓ المهام المنجزة · ● الأحداث · 🖼 الصور</span><span>الهجري حسب أم القرى</span></div>
-  <div class="mon">
-    <section class="box"><h2>أهداف الشهر</h2><ul class="l" id="mg"></ul>
-      <form class="add" data-k="goals"><input id="mgi" placeholder="أضف هدفاً" aria-label="هدف جديد"><button>إضافة</button></form></section>
-    <section class="box"><h2>مهام مهمة</h2><ul class="l" id="mk"></ul>
-      <form class="add" data-k="tasks"><input id="mki" placeholder="أضف مهمة" aria-label="مهمة جديدة"><button>إضافة</button></form></section>
-    <section class="box"><h2>ملاحظات الشهر</h2><textarea class="nt" id="mnote" placeholder="اكتب ملاحظاتك…" aria-label="ملاحظات الشهر"></textarea></section>
-  </div>
 </div>
 
 <style>
@@ -224,7 +216,7 @@ let view=lsGet('p27view')||'day';
 let cur=new Date(TODAY);
 let M=TODAY.getFullYear()===2027?TODAY.getMonth():0;
 let open=null, sheetOpen=false, cat='w';
-const days={}, months={}; let rec=[];
+const days={}; let rec=[];
 let idb=null, loaded=false;
 const st=t=>$('st').textContent=t;
 
@@ -257,7 +249,6 @@ function purl(id){
 }
 
 function editDay(k,fn){const x=structuredClone(days[k]||{});x.tasks??=[];x.events??=[];x.photos??=[];x.note??='';x.recDone??={};fn(x);days[k]=x;save('days/'+k,x);refresh();}
-function editMonth(fn){const k=`2027-${p2(M+1)}`;const x=structuredClone(months[k]||{});x.goals??=[];x.tasks??=[];x.note??='';fn(x);months[k]=x;save('months/'+k,x);renderMonthBoxes();}
 function saveRec(){save('rec/list',{items:rec});refresh();}
 
 /* rendering */
@@ -311,13 +302,6 @@ function renderMonth(){
     h+=`<button class="d${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}" data-k="${k}" aria-label="${DN[dt.getDay()]} ${dt.getDate()} ${MN[M]}"><div class="n"><b>${dt.getDate()}</b><i>${esc(hP(dt)?.day||'')}</i></div>${fe?`<div class="ev">${esc(fe.t)}</div>`:''}<div class="tg">${tg}</div></button>`;
   }
   $('grid').innerHTML=h;
-  renderMonthBoxes();
-}
-function renderMonthBoxes(){
-  const x=months[`2027-${p2(M+1)}`]||{},g=x.goals||[],t=x.tasks||[];
-  $('mg').innerHTML=g.length?g.map(q=>`<li data-id="${esc(q.id)}"><span class="tx">${esc(q.t)}</span><button class="x" data-del="goals" aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد أهداف بعد</li>';
-  $('mk').innerHTML=t.length?t.map(q=>`<li data-id="${esc(q.id)}" class="${q.d?'dn':''}"><input type="checkbox" data-tg ${q.d?'checked':''} aria-label="منجزة"><span class="tx">${esc(q.t)}</span><button class="x" data-del="tasks" aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد مهام بعد</li>';
-  if(document.activeElement!==$('mnote'))$('mnote').value=x.note||'';
 }
 
 function renderDay(){
@@ -410,12 +394,8 @@ $('dpf').onchange=async()=>{
   $('upt').textContent='＋ إضافة صور';
 };
 
-/* month boxes */
-document.querySelectorAll('form.add[data-k]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t||!idb)return;const k=f.dataset.k;editMonth(x=>x[k].push({id:uid(),t,d:false}));i.value='';});
-document.querySelector('.mon').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('li').dataset.id,k=b.dataset.del;editMonth(x=>x[k]=x[k].filter(q=>q.id!==id));});
-document.querySelector('.mon').addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(!c)return;const id=c.closest('li').dataset.id;editMonth(x=>{const t=x.tasks.find(q=>q.id===id);if(t)t.d=c.checked});});
-let mt;$('mnote').oninput=()=>{clearTimeout(mt);mt=setTimeout(()=>editMonth(x=>x.note=$('mnote').value),700)};
 
+$('vDay').append($('dayPanel'));
 render();
 
 /* load */
@@ -424,7 +404,7 @@ render();
     idb=await new Promise((ok,no)=>{const r=indexedDB.open('planner2027',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('photos');};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
     const s0=tx('docs','readonly');
     const [ks,vs]=await Promise.all([req(s0.getAllKeys()),req(s0.getAll())]);
-    ks.forEach((k,i)=>{const[c,id]=k.split('/');if(c==='days')days[id]=vs[i];else if(c==='months')months[id]=vs[i];else if(c==='rec')rec=vs[i].items||[];});
+    ks.forEach((k,i)=>{const[c,id]=k.split('/');if(c==='days')days[id]=vs[i];else if(c==='rec')rec=vs[i].items||[];});
     try{await navigator.storage?.persist?.()}catch(_){}
     loaded=true;st('محفوظ تلقائياً');refresh();
   }catch(e){st('الحفظ غير متاح في هذا المتصفح');}
