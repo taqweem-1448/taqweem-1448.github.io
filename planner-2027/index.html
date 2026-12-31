@@ -41,9 +41,6 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 .nav button:disabled{opacity:.4}
 .nav .grow{flex:1}
 #st{font-size:13px;color:var(--mut)}
-.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:600}
-.bar{flex:1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;width:0;transition:width .3s}
 </style>
 <div class="wrap">
 <header>
@@ -62,7 +59,6 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
   <span id="st">جارٍ التحميل…</span>
   <button id="today">اليوم</button>
 </div>
-<div class="prog" id="prog"><span id="pl"></span><div class="bar"><i id="pb"></i></div><span id="pp"></span></div>
 
 <style>
 .wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
@@ -76,15 +72,14 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 .d b{font-size:clamp(14px,4.2vw,19px)}
 .d .n{gap:2px}
 .d i{font-style:normal;font-size:clamp(9px,2.6vw,11px);font-weight:600;color:var(--acc)}
-.d .tg{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
-.d .tg span{white-space:nowrap;font-size:clamp(9px,2.6vw,11px);line-height:1;padding:3px 5px;border-radius:5px;background:var(--acc2);color:var(--acc);font-weight:700}
-.d .ev{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.d .ev{font-size:11px;line-height:1.35;color:var(--mut);overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.d.has{background:var(--acc2)}.d.has:not(.now){border-color:var(--acc)}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:10px 0 18px}
 </style>
 <div id="vMonth" hidden>
   <div class="wd"><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div></div>
   <div class="grid" id="grid"></div>
-  <div class="leg"><span>اضغط على أي يوم لفتحه</span><span>✓ المهام المنجزة · ● الأحداث · 🖼 الصور</span><span>الهجري حسب أم القرى</span></div>
+  <div class="leg"><span>اضغط على أي يوم لكتابة ملاحظاته</span><span>الهجري حسب أم القرى</span></div>
 </div>
 
 <style>
@@ -96,13 +91,8 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 .wr .wh b{font-size:24px;line-height:1.1}
 .wr .wh span{font-size:12px;color:var(--mut);font-weight:600}
 .wr .wh i{font-style:normal;font-size:12px;color:var(--acc);font-weight:600}
-.wr ul{list-style:none;margin:0;padding:0;font-size:14px;display:flex;flex-direction:column;gap:3px}
-.wr li{display:flex;gap:6px;align-items:center}
-.wr li.dn{color:var(--mut);text-decoration:line-through}
-.wr .none{color:var(--mut);font-size:13px}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}
-.dot.w{background:var(--cw)}.dot.p{background:var(--cp)}.dot.u{background:var(--cu)}
-.wr .tm{font-size:12px}
+.wr p{margin:0;font-size:15px;line-height:1.6;white-space:pre-line;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.wr .none{color:var(--mut);font-size:13px;align-self:center}
 </style>
 <div id="vWeek" hidden><div class="wk" id="wk"></div></div>
 
@@ -110,43 +100,15 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 </div>
 
 <style>
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.box h2{margin:0 0 6px;font-size:17px;color:var(--acc);display:flex;justify-content:space-between;align-items:baseline}
-.box h2 small{font-size:13px;color:var(--mut);font-weight:600}
-.add{display:flex;gap:6px;margin-top:8px}
-.add input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
-.add button,.go{height:44px;padding:0 14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;flex:none}
-ul.l{list-style:none;margin:0;padding:0}
-ul.l li{display:flex;align-items:center;gap:8px;min-height:46px;border-bottom:1px solid var(--line)}
-ul.l li>span.tx{flex:1;overflow-wrap:anywhere}
-ul.l li.dn span.tx{text-decoration:line-through;color:var(--mut)}
-ul.l input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
-.chip{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;flex:none;color:#fff}
-.chip.w{background:var(--cw)}.chip.p{background:var(--cp)}.chip.u{background:var(--cu)}
-.rep{font-size:12px;color:var(--mut);flex:none}
 .x{min-width:36px;height:36px;color:var(--mut);font-size:16px;flex:none;border-radius:8px}
-.x.cf{background:#B91C1C;color:#fff;font-size:12px;font-weight:700;padding:0 8px}
-.tm{font-weight:700;color:var(--acc);font-size:14px;flex:none;min-width:52px}
-textarea.nt{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;font-size:16px;resize:vertical}
-.empty{color:var(--mut);font-size:14px}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
-.cat{height:36px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
-.cat[aria-pressed=true].w{border-color:var(--cw);background:var(--acc2)}
-.cat[aria-pressed=true].p{border-color:var(--cp);background:light-dark(#EAF1FF,#1A2540)}
-.cat[aria-pressed=true].u{border-color:var(--cu);background:light-dark(#FDEDE4,#3A2214)}
-select{height:36px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:0 10px;font-size:15px;font-weight:600}
-.ev2{display:flex;gap:6px;margin-top:8px}
-.ev2 input[type=time]{flex:0 0 112px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 6px;font-size:16px}
-.ev2 input[type=text]{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
-.ph2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-.ph2 figure{margin:0;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--soft)}
-.ph2 img{width:100%;height:100%;object-fit:cover;display:block}
-.ph2 .del{position:absolute;top:4px;inset-inline-start:4px;background:rgb(0 0 0/.6);color:#fff;border-radius:7px;font-size:12px;padding:5px 8px;font-weight:700}
-.ph2 .del.cf{background:#B91C1C}
-label.up{display:flex;align-items:center;justify-content:center;height:48px;margin-top:8px;border:2px dashed var(--acc);border-radius:10px;color:var(--acc);font-weight:700;cursor:pointer;position:relative}
-label.up input{position:absolute;opacity:0;width:1px;height:1px}
-#dayPanel{display:flex;flex-direction:column;gap:12px}
-.dpp{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.note{--ln:38px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgb(0 0 0/.05);transition:border-color .2s}
+.note:focus-within{border-color:var(--acc)}
+.note .nh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:var(--acc2)}
+.note h2{margin:0;font-size:18px;color:var(--acc)}
+.note .nh span{font-size:13px;font-weight:600;color:var(--mut)}
+#dn{display:block;width:100%;min-height:calc(var(--ln)*12);border:0;outline:0;resize:none;overflow:hidden;padding:6px 18px 0;font-size:18px;line-height:var(--ln);color:var(--ink);background:repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),var(--line) calc(var(--ln) - 1px) var(--ln)) 0 0/100% 100% no-repeat}
+#dn::placeholder{color:var(--mut);opacity:1}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin:12px 0 0}
 #sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 #sheet.on{display:flex}
 .pan{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
@@ -154,60 +116,34 @@ label.up input{position:absolute;opacity:0;width:1px;height:1px}
 .sh h3{margin:0;font-size:24px;line-height:1.2}
 .sh p{margin:2px 0 0;color:var(--acc);font-weight:600;font-size:14px}
 .sh .x{background:var(--soft);width:44px;height:44px}
-#big{position:fixed;inset:0;background:rgb(0 0 0/.9);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
-#big.on{display:flex}
-#big img{max-width:100%;max-height:100%;border-radius:8px}
 </style>
 <div id="dayPanel">
-  <div class="dpp"><span id="dpl"></span><div class="bar"><i id="dpb"></i></div></div>
-  <section class="box"><h2>المهام <small id="dkc"></small></h2><ul class="l" id="dk"></ul>
-    <form id="dkf">
-      <div class="add" style="margin-top:8px"><input id="dki" placeholder="مهمة جديدة" aria-label="مهمة جديدة"><button>إضافة</button></div>
-      <div class="opts">
-        <button type="button" class="cat w" data-c="w" aria-pressed="true"><span class="dot w"></span>عمل</button>
-        <button type="button" class="cat p" data-c="p" aria-pressed="false"><span class="dot p"></span>شخصي</button>
-        <button type="button" class="cat u" data-c="u" aria-pressed="false"><span class="dot u"></span>عاجل</button>
-        <select id="drp" aria-label="التكرار">
-          <option value="">بدون تكرار</option>
-          <option value="daily">يومياً</option>
-          <option value="weekdays">أيام الدوام</option>
-          <option value="weekly">أسبوعياً</option>
-          <option value="monthly">شهرياً</option>
-        </select>
-      </div>
-    </form></section>
-  <section class="box"><h2>الأحداث والمواعيد</h2><ul class="l" id="de"></ul>
-    <form class="ev2" id="def"><input type="time" id="det" aria-label="الوقت"><input type="text" id="dei" placeholder="اجتماع، موعد…" aria-label="عنوان الحدث"><button class="go">إضافة</button></form></section>
-  <section class="box"><h2>الصور</h2><div class="ph2" id="dp"></div>
-    <label class="up"><input type="file" id="dpf" accept="image/*" multiple><span id="upt">＋ إضافة صور</span></label></section>
-  <section class="box"><h2>ملاحظة اليوم</h2><textarea class="nt" id="dn" placeholder="اكتب ملاحظتك…" aria-label="ملاحظة اليوم"></textarea></section>
-  <p class="empty" style="text-align:center;font-size:12px;margin:0">بياناتك محفوظة على هذا الجهاز وهذا المتصفح فقط</p>
+  <section class="note">
+    <div class="nh"><h2>ملاحظاتي</h2><span id="ns" role="status"></span></div>
+    <textarea id="dn" placeholder="اكتب ملاحظاتك هنا…" aria-label="ملاحظات اليوم" disabled></textarea>
+  </section>
+  <p class="foot">ملاحظاتك محفوظة على هذا الجهاز وهذا المتصفح فقط</p>
 </div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sdt">
   <div class="pan" id="pan">
     <div class="sh"><div><h3 id="sdt"></h3><p id="sdh"></p></div><button class="x" id="cls" aria-label="إغلاق">✕</button></div>
   </div>
 </div>
-<div id="big"><img id="bigi" alt="صورة مكبرة"></div>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const CAT={w:'عمل',p:'شخصي',u:'عاجل'};
-const REP={daily:'يومياً',weekdays:'أيام الدوام',weekly:'أسبوعياً',monthly:'شهرياً'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
 const kOf=dt=>`${dt.getFullYear()}-${p2(dt.getMonth()+1)}-${p2(dt.getDate())}`;
 const dOf=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
-const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 let hF;try{hF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
 const hP=dt=>{if(!hF)return null;const o={};for(const p of hF.formatToParts(dt))o[p.type]=p.value;return o};
 const hFull=dt=>{const h=hP(dt);return h?`${h.day} ${h.month} ${h.year}هـ`:''};
 const gFull=dt=>`${dt.getDate()} ${MN[dt.getMonth()]} ${dt.getFullYear()}`;
-const fmtT=t=>{if(!t)return'—';const[h,m]=t.split(':').map(Number);return `${((h+11)%12)+1}:${p2(m)} ${h<12?'ص':'م'}`};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -215,22 +151,10 @@ const T0=new Date(), TODAY=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate())
 let view=lsGet('p27view')||'day';
 let cur=new Date(TODAY);
 let M=TODAY.getFullYear()===2027?TODAY.getMonth():0;
-let open=null, sheetOpen=false, cat='w';
-const days={}; let rec=[];
+let open=null, sheetOpen=false;
+const days={};
 let idb=null, loaded=false;
 const st=t=>$('st').textContent=t;
-
-/* tasks for a day: recurring + own */
-function recOn(r,dt){
-  if(kOf(dt)<r.start)return false;
-  const wd=dt.getDay();
-  return r.f==='daily'||(r.f==='weekdays'&&wd<=4)||(r.f==='weekly'&&wd===r.wd)||(r.f==='monthly'&&dt.getDate()===r.md);
-}
-function tasksFor(k){
-  const dt=dOf(k), x=days[k]||{}, rd=x.recDone||{};
-  return [...rec.filter(r=>recOn(r,dt)).map(r=>({id:'r:'+r.id,t:r.t,c:r.c||'w',d:!!rd[r.id],f:r.f})),...(x.tasks||[]).map(q=>({...q,c:q.c||'w'}))];
-}
-function stats(keys){let t=0,d=0;for(const k of keys){const a=tasksFor(k);t+=a.length;d+=a.filter(q=>q.d).length}return{t,d,p:t?Math.round(d*100/t):0}}
 
 /* storage */
 function tx(n,m){return idb.transaction(n,m).objectStore(n)}
@@ -240,20 +164,17 @@ function save(path,obj){
   if(!idb)return;
   q[path]=(q[path]||Promise.resolve()).then(()=>req(tx('docs','readwrite').put(obj,path))).catch(()=>st('تعذّر الحفظ'));
 }
-const urls={};
-function purl(id){
-  if(id in urls)return urls[id];
-  urls[id]='';
-  req(tx('photos','readonly').get(id)).then(b=>{if(b){urls[id]=URL.createObjectURL(b);renderDay();}}).catch(()=>{});
-  return '';
+const noteOf=k=>(days[k]?.note||'').trim();
+/* the typed note, kept with the day it was typed in until it is saved */
+let nk=null,nt;
+function flush(){
+  clearTimeout(nt);if(!nk)return;
+  const k=nk,x={...(days[k]||{}),note:$('dn').value};nk=null;
+  days[k]=x;save('days/'+k,x);if(open===k)$('ns').textContent='تم الحفظ ✓';
 }
-
-function editDay(k,fn){const x=structuredClone(days[k]||{});x.tasks??=[];x.events??=[];x.photos??=[];x.note??='';x.recDone??={};fn(x);days[k]=x;save('days/'+k,x);refresh();}
-function saveRec(){save('rec/list',{items:rec});refresh();}
 
 /* rendering */
 function setHead(t,a,b){$('ht').textContent=t;$('hs1').textContent=a;$('hs2').textContent=b;}
-function setProg(label,s){$('pl').textContent=label;$('pb').style.width=s.p+'%';$('pp').textContent=s.t?`${s.d}/${s.t} — ${s.p}%`:'لا مهام';}
 
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
@@ -263,20 +184,15 @@ function render(){
     const isT=+cur===+TODAY;
     setHead(isT?'اليوم':DN[cur.getDay()],(isT?DN[cur.getDay()]+' ':'')+gFull(cur),hFull(cur));
     $('prev').disabled=$('next').disabled=false;
-    $('prog').hidden=true;
     renderDay();
   }else if(view==='week'){
     const s=addD(cur,-cur.getDay()), e=addD(s,6);
     setHead('الأسبوع',`${s.getDate()} ${MN[s.getMonth()]} – ${e.getDate()} ${MN[e.getMonth()]} ${e.getFullYear()}`,`${hFull(s)} – ${hFull(e)}`);
     $('prev').disabled=$('next').disabled=false;
     const ks=[...Array(7)].map((_,i)=>kOf(addD(s,i)));
-    $('prog').hidden=false;setProg('إنجاز الأسبوع',stats(ks));
     $('wk').innerHTML=ks.map(k=>{
-      const dt=dOf(k),x=days[k]||{},t=tasksFor(k),e=[...(x.events||[])].sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99')),p=(x.photos||[]).length;
-      const items=[...e.map(v=>`<li><span class="tm">${esc(fmtT(v.tm))}</span>${esc(v.t)}</li>`),...t.map(v=>`<li class="${v.d?'dn':''}"><span class="dot ${v.c}"></span>${v.d?'✓ ':''}${esc(v.t)}</li>`)];
-      if(p)items.push(`<li>🖼 ${p} صور</li>`);
-      if(x.note)items.push(`<li>✎ ملاحظة</li>`);
-      return `<button class="wr${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}" data-k="${k}"><div class="wh"><span>${DN[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MN[dt.getMonth()]}</span><i>${esc(hP(dt)?.day||'')} ${esc(hP(dt)?.month||'')}</i></div><ul>${items.join('')||'<li class="none">لا شيء — اضغط للإضافة</li>'}</ul></button>`;
+      const dt=dOf(k),n=noteOf(k);
+      return `<button class="wr${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}" data-k="${k}"><div class="wh"><span>${DN[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MN[dt.getMonth()]}</span><i>${esc(hP(dt)?.day||'')} ${esc(hP(dt)?.month||'')}</i></div>${n?`<p>${esc(n.slice(0,300))}</p>`:'<p class="none">لا توجد ملاحظات</p>'}</button>`;
     }).join('');
   }else{
     renderMonth();
@@ -289,111 +205,50 @@ function renderMonth(){
   $('prev').disabled=M===0;$('next').disabled=M===11;
   const first=new Date(2027,M,1).getDay(),n=new Date(2027,M+1,0).getDate();
   const ks=[...Array(n)].map((_,i)=>kOf(new Date(2027,M,i+1)));
-  $('prog').hidden=false;setProg('إنجاز الشهر',stats(ks));
   let h='';for(let i=0;i<first;i++)h+='<div></div>';
   for(const k of ks){
-    const dt=dOf(k),x=days[k]||{},t=tasksFor(k),e=x.events||[],p=x.photos||[];
-    let tg='';
-    if(t.length)tg+=`<span>✓ ${t.filter(q=>q.d).length}/${t.length}</span>`;
-    if(e.length)tg+=`<span>● ${e.length}</span>`;
-    if(p.length)tg+=`<span>🖼 ${p.length}</span>`;
-    if(x.note)tg+='<span>✎</span>';
-    const fe=e.length?[...e].sort((a,b)=>(a.tm||'').localeCompare(b.tm||''))[0]:null;
-    h+=`<button class="d${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}" data-k="${k}" aria-label="${DN[dt.getDay()]} ${dt.getDate()} ${MN[M]}"><div class="n"><b>${dt.getDate()}</b><i>${esc(hP(dt)?.day||'')}</i></div>${fe?`<div class="ev">${esc(fe.t)}</div>`:''}<div class="tg">${tg}</div></button>`;
+    const dt=dOf(k),n=noteOf(k);
+    h+=`<button class="d${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}${n?' has':''}" data-k="${k}" aria-label="${DN[dt.getDay()]} ${dt.getDate()} ${MN[M]}${n?'، فيه ملاحظات':''}"><div class="n"><b>${dt.getDate()}</b><i>${esc(hP(dt)?.day||'')}</i></div>${n?`<div class="ev">${esc(n.slice(0,60))}</div>`:''}</button>`;
   }
   $('grid').innerHTML=h;
 }
 
+function grow(){const t=$('dn');t.style.height='auto';const h=t.scrollHeight;t.style.height=Math.ceil((h-6)/38)*38+6+'px';}
+let shown=null;
 function renderDay(){
   if(!open)return;
-  const dt=dOf(open),x=days[open]||{},t=tasksFor(open);
+  const dt=dOf(open);
   $('sdt').textContent=`${DN[dt.getDay()]} ${gFull(dt)}`;$('sdh').textContent=hFull(dt);
-  const s=stats([open]);$('dpl').textContent=s.t?`أنجزت ${s.d} من ${s.t}`:'لا مهام بعد';$('dpb').style.width=s.p+'%';
-  $('dkc').textContent=s.t?`${s.p}%`:'';
-  const ord={u:0,w:1,p:2};
-  const ts=[...t].sort((a,b)=>(a.d-b.d)||(ord[a.c]-ord[b.c]));
-  $('dk').innerHTML=ts.length?ts.map(q=>`<li data-id="${esc(q.id)}" class="${q.d?'dn':''}"><input type="checkbox" ${q.d?'checked':''} aria-label="منجزة"><span class="tx">${esc(q.t)}</span>${q.f?`<span class="rep">↻ ${REP[q.f]}</span>`:''}<span class="chip ${q.c}">${CAT[q.c]}</span><button class="x" data-del aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد مهام لهذا اليوم</li>';
-  const e=[...(x.events||[])].sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
-  $('de').innerHTML=e.length?e.map(q=>`<li data-id="${esc(q.id)}"><span class="tm">${esc(fmtT(q.tm))}</span><span class="tx">${esc(q.t)}</span><button class="x" data-del aria-label="حذف">✕</button></li>`).join(''):'<li class="empty">لا توجد أحداث</li>';
-  $('dp').innerHTML=(x.photos||[]).map(q=>`<figure data-id="${esc(q.id)}"><img src="${purl(q.id)}" alt="صورة"><button class="del" aria-label="حذف الصورة">حذف</button></figure>`).join('');
-  if(document.activeElement!==$('dn'))$('dn').value=x.note||'';
-  for(const id of['dki','dei','det','dn','dpf'])$(id).disabled=!idb;
+  if(nk!==open)$('dn').value=days[open]?.note||'';
+  if(shown!==open){shown=open;$('ns').textContent='';}
+  $('dn').disabled=!loaded;grow();
 }
 function refresh(){render();if(sheetOpen)renderDay();}
 
 /* navigation */
-function setView(v){view=v;lsSet('p27view',v);if(v==='month')M=cur.getFullYear()===2027?cur.getMonth():(cur<new Date(2027,0,1)?0:11);render();scrollTo(0,0);}
+const leave=()=>{$('dn').blur();flush()};
+function setView(v){leave();view=v;lsSet('p27view',v);if(v==='month')M=cur.getFullYear()===2027?cur.getMonth():(cur<new Date(2027,0,1)?0:11);render();scrollTo(0,0);}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
-$('prev').onclick=()=>{if(view==='day')cur=addD(cur,-1);else if(view==='week')cur=addD(cur,-7);else if(M>0)M--;render();};
-$('next').onclick=()=>{if(view==='day')cur=addD(cur,1);else if(view==='week')cur=addD(cur,7);else if(M<11)M++;render();};
-$('today').onclick=()=>{cur=new Date(TODAY);if(view==='month')M=TODAY.getFullYear()===2027?TODAY.getMonth():0;render();};
+$('prev').onclick=()=>{leave();if(view==='day')cur=addD(cur,-1);else if(view==='week')cur=addD(cur,-7);else if(M>0)M--;render();};
+$('next').onclick=()=>{leave();if(view==='day')cur=addD(cur,1);else if(view==='week')cur=addD(cur,7);else if(M<11)M++;render();};
+$('today').onclick=()=>{leave();cur=new Date(TODAY);if(view==='month')M=TODAY.getFullYear()===2027?TODAY.getMonth():0;render();};
 let sx=null;document.addEventListener('touchstart',e=>{sx=$('sheet').classList.contains('on')?null:e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>80&&!e.target.closest('input,textarea,select')){(dx>0?$('next'):$('prev')).click();}sx=null},{passive:true});
+document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>80&&!e.target.closest('textarea')){(dx>0?$('next'):$('prev')).click();}sx=null},{passive:true});
 
-function openDay(k){open=k;sheetOpen=true;$('pan').append($('dayPanel'));$('sheet').classList.add('on');renderDay();}
-function closeDay(){$('sheet').classList.remove('on');sheetOpen=false;open=null;render();}
+function openDay(k){leave();open=k;sheetOpen=true;$('pan').append($('dayPanel'));$('sheet').classList.add('on');renderDay();}
+function closeDay(){leave();$('sheet').classList.remove('on');sheetOpen=false;open=null;render();}
 $('grid').onclick=e=>{const b=e.target.closest('.d');if(b)openDay(b.dataset.k)};
 $('wk').onclick=e=>{const b=e.target.closest('.wr');if(b)openDay(b.dataset.k)};
 $('cls').onclick=closeDay;
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeDay()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('big').classList.contains('on'))$('big').classList.remove('on');else if(sheetOpen)closeDay();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeDay();});
 
-/* two-tap confirm */
-function confirm2(btn,label,fn){
-  if(btn.classList.contains('cf')){fn();return;}
-  const old=btn.textContent;btn.classList.add('cf');btn.textContent=label;
-  setTimeout(()=>{if(btn.isConnected){btn.classList.remove('cf');btn.textContent=old}},3000);
-}
-
-/* day editing */
-document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.cat').forEach(c=>c.setAttribute('aria-pressed',c===b))});
-$('dkf').onsubmit=e=>{
-  e.preventDefault();const t=$('dki').value.trim();if(!t||!open)return;
-  const f=$('drp').value,dt=dOf(open);
-  if(f){rec.push({id:uid(),t,c:cat,f,start:open,wd:dt.getDay(),md:dt.getDate()});saveRec();}
-  else editDay(open,x=>x.tasks.push({id:uid(),t,c:cat,d:false}));
-  $('dki').value='';$('drp').value='';$('dki').focus();
-};
-$('dk').addEventListener('change',e=>{
-  if(e.target.type!=='checkbox')return;const id=e.target.closest('li').dataset.id,v=e.target.checked;
-  editDay(open,x=>{if(id.startsWith('r:'))x.recDone[id.slice(2)]=v;else{const t=x.tasks.find(q=>q.id===id);if(t)t.d=v}});
-});
-$('dk').addEventListener('click',e=>{
-  const b=e.target.closest('[data-del]');if(!b)return;const id=b.closest('li').dataset.id;
-  if(id.startsWith('r:'))confirm2(b,'حذف التكرار؟',()=>{rec=rec.filter(r=>r.id!==id.slice(2));saveRec();});
-  else editDay(open,x=>x.tasks=x.tasks.filter(q=>q.id!==id));
-});
-$('def').onsubmit=e=>{e.preventDefault();const t=$('dei').value.trim();if(!t||!open)return;const tm=$('det').value;editDay(open,x=>x.events.push({id:uid(),t,tm}));$('dei').value='';$('det').value='';};
-$('de').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('li').dataset.id;editDay(open,x=>x.events=x.events.filter(q=>q.id!==id));});
-let nt;$('dn').oninput=()=>{clearTimeout(nt);const k=open,v=()=>$('dn').value;nt=setTimeout(()=>{if(open===k)editDay(k,x=>x.note=v())},700)};
-
-/* photos */
-$('dp').addEventListener('click',e=>{
-  const fig=e.target.closest('figure');if(!fig)return;const del=e.target.closest('.del');
-  if(!del){const s=fig.querySelector('img').src;if(s){$('bigi').src=s;$('big').classList.add('on');}return;}
-  confirm2(del,'تأكيد الحذف؟',async()=>{const id=fig.dataset.id;editDay(open,x=>x.photos=x.photos.filter(q=>q.id!==id));try{await req(tx('photos','readwrite').delete(id));if(urls[id])URL.revokeObjectURL(urls[id]);delete urls[id];}catch(_){}});
-});
-$('big').onclick=()=>$('big').classList.remove('on');
-async function shrink(f){
-  try{
-    if(!/^image\/(jpeg|png|webp)/.test(f.type)||f.size<600000)return f;
-    const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height));
-    const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);
-    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return b&&b.size<f.size?b:f;
-  }catch(_){return f}
-}
-$('dpf').onchange=async()=>{
-  const fs=[...$('dpf').files];$('dpf').value='';if(!fs.length||!idb||!open)return;
-  const k=open;let i=0;
-  for(const f of fs){
-    i++;$('upt').textContent=`جارٍ إضافة ${i} من ${fs.length}…`;
-    try{const id=uid();await req(tx('photos','readwrite').put(await shrink(f),id));editDay(k,x=>x.photos.push({id}));}
-    catch(_){st('تعذّر حفظ الصورة، قد تكون مساحة الجهاز ممتلئة');}
-  }
-  $('upt').textContent='＋ إضافة صور';
-};
-
+/* writing */
+$('dn').oninput=()=>{nk=open;grow();$('ns').textContent='جارٍ الحفظ…';clearTimeout(nt);nt=setTimeout(flush,500)};
+$('dn').onblur=flush;
+addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+addEventListener('resize',grow);document.fonts?.ready.then(grow);
 
 $('vDay').append($('dayPanel'));
 render();
@@ -404,7 +259,7 @@ render();
     idb=await new Promise((ok,no)=>{const r=indexedDB.open('planner2027',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('photos');};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
     const s0=tx('docs','readonly');
     const [ks,vs]=await Promise.all([req(s0.getAllKeys()),req(s0.getAll())]);
-    ks.forEach((k,i)=>{const[c,id]=k.split('/');if(c==='days')days[id]=vs[i];else if(c==='rec')rec=vs[i].items||[];});
+    ks.forEach((k,i)=>{const[c,id]=k.split('/');if(c==='days')days[id]=vs[i];});
     try{await navigator.storage?.persist?.()}catch(_){}
     loaded=true;st('محفوظ تلقائياً');refresh();
   }catch(e){st('الحفظ غير متاح في هذا المتصفح');}
