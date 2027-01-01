@@ -148,7 +148,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 const T0=new Date(), TODAY=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate());
-let view=lsGet('p27view')||'day';
+let view='month';
 let cur=new Date(TODAY);
 let M=TODAY.getFullYear()===2027?TODAY.getMonth():0;
 let open=null, sheetOpen=false;
@@ -227,7 +227,7 @@ function refresh(){render();if(sheetOpen)renderDay();}
 
 /* navigation */
 const leave=()=>{$('dn').blur();flush()};
-function setView(v){leave();view=v;lsSet('p27view',v);if(v==='month')M=cur.getFullYear()===2027?cur.getMonth():(cur<new Date(2027,0,1)?0:11);render();scrollTo(0,0);}
+function setView(v){leave();view=v;if(v==='month')M=cur.getFullYear()===2027?cur.getMonth():(cur<new Date(2027,0,1)?0:11);render();scrollTo(0,0);}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 $('prev').onclick=()=>{leave();if(view==='day')cur=addD(cur,-1);else if(view==='week')cur=addD(cur,-7);else if(M>0)M--;render();};
 $('next').onclick=()=>{leave();if(view==='day')cur=addD(cur,1);else if(view==='week')cur=addD(cur,7);else if(M<11)M++;render();};
