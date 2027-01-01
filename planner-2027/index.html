@@ -100,6 +100,7 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 <style>
 .yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:10px}
 .ym{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 9px 10px;text-align:start;display:flex;flex-direction:column;gap:6px}
+.mno{display:inline-block;min-width:1.55em;padding:0 .3em;margin-inline-end:.4em;border-radius:.35em;background:var(--acc);color:var(--card);text-align:center;font-size:.8em;line-height:1.55;font-weight:700}
 .ym.now{border:2px solid var(--hot)}
 .ym strong{font-size:17px;color:var(--acc);display:flex;justify-content:space-between;align-items:baseline}
 .ym strong small{font-size:12px;color:var(--mut);font-weight:600}
@@ -224,7 +225,7 @@ function renderYear(){
       h+=`<i class="${dt.getDay()>=5?'we':''}${has?' has':''}${+dt===+TODAY?' td':''}">${d}</i>`;
     }
     all+=c;
-    return `<button class="ym${TODAY.getFullYear()===2027&&TODAY.getMonth()===i?' now':''}" data-m="${i}" aria-label="افتح ${m}${c?`، أيام فيها ملاحظات: ${c}`:''}"><strong>${m}${c?`<small>${c}</small>`:''}</strong><span aria-hidden="true">${h}</span></button>`;
+    return `<button class="ym${TODAY.getFullYear()===2027&&TODAY.getMonth()===i?' now':''}" data-m="${i}" aria-label="افتح ${m}${c?`، أيام فيها ملاحظات: ${c}`:''}"><strong><span><b class="mno">${i+1}</b>${m}</span>${c?`<small>✎ ${c}</small>`:''}</strong><span aria-hidden="true">${h}</span></button>`;
   }).join('');
   $('yk').textContent=all?`أيام كتبت فيها: ${all}`:'الأيام التي تكتب فيها تظهر ملوّنة هنا';
 }
@@ -232,6 +233,7 @@ function renderYear(){
 function renderMonth(){
   const a=hP(new Date(2027,M,1)),b=hP(new Date(2027,M+1,0));
   setHead(MN[M],`الشهر ${M+1} من 12 — 2027`,a?(a.month===b.month?`${a.month} ${a.year}هـ`:`${a.month} – ${b.month} ${b.year}هـ`):'');
+  $('ht').innerHTML=`<b class="mno">${M+1}</b>${MN[M]}`;
   $('prev').disabled=M===0;$('next').disabled=M===11;
   const first=new Date(2027,M,1).getDay(),n=new Date(2027,M+1,0).getDate();
   const ks=[...Array(n)].map((_,i)=>kOf(new Date(2027,M,i+1)));
