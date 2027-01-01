@@ -33,7 +33,7 @@ header small{display:block;font-size:14px;font-weight:600;color:var(--acc)}
 h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 .hij{font-size:14px;color:var(--mut);text-align:left}
 .hij b{display:block;color:var(--ink)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
 .tabs button{height:42px;border-radius:9px;font-weight:700;color:var(--mut)}
 .tabs button[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .nav{display:flex;gap:8px;align-items:center;margin-bottom:12px}
@@ -51,6 +51,7 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
   <button data-v="day" aria-pressed="true">اليوم</button>
   <button data-v="week" aria-pressed="false">الأسبوع</button>
   <button data-v="month" aria-pressed="false">الشهر</button>
+  <button data-v="year" aria-pressed="false">السنة</button>
 </div>
 <div class="nav">
   <button id="prev" aria-label="السابق">→</button>
@@ -96,6 +97,19 @@ h1{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.15}
 </style>
 <div id="vWeek" hidden><div class="wk" id="wk"></div></div>
 
+<style>
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:10px}
+.ym{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 9px 10px;text-align:start;display:flex;flex-direction:column;gap:6px}
+.ym.now{border:2px solid var(--hot)}
+.ym strong{font-size:17px;color:var(--acc);display:flex;justify-content:space-between;align-items:baseline}
+.ym strong small{font-size:12px;color:var(--mut);font-weight:600}
+.ym>span{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.ym i{font-style:normal;font-size:11.5px;line-height:21px;text-align:center;border-radius:5px}
+.ym i.we{color:var(--mut)}
+.ym i.has{background:var(--acc);color:var(--card);font-weight:700}
+.ym i.td{box-shadow:inset 0 0 0 1.5px var(--hot);font-weight:700}
+</style>
+<div id="vYear" hidden><div class="yg" id="yg"></div><div class="leg"><span id="yk"></span><span>اضغط على أي شهر لفتحه</span></div></div>
 <div id="vDay"></div>
 </div>
 
@@ -178,7 +192,7 @@ function setHead(t,a,b){$('ht').textContent=t;$('hs1').textContent=a;$('hs2').te
 
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
-  $('vMonth').hidden=view!=='month';$('vWeek').hidden=view!=='week';$('vDay').hidden=view!=='day';
+  $('vMonth').hidden=view!=='month';$('vWeek').hidden=view!=='week';$('vDay').hidden=view!=='day';$('vYear').hidden=view!=='year';
   if(view==='day'){
     if(!sheetOpen){$('vDay').append($('dayPanel'));open=kOf(cur);}
     const isT=+cur===+TODAY;
@@ -194,9 +208,25 @@ function render(){
       const dt=dOf(k),n=noteOf(k);
       return `<button class="wr${dt.getDay()>=5?' we':''}${+dt===+TODAY?' now':''}" data-k="${k}"><div class="wh"><span>${DN[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MN[dt.getMonth()]}</span><i>${esc(hP(dt)?.day||'')} ${esc(hP(dt)?.month||'')}</i></div>${n?`<p>${esc(n.slice(0,300))}</p>`:'<p class="none">لا توجد ملاحظات</p>'}</button>`;
     }).join('');
-  }else{
-    renderMonth();
-  }
+  }else if(view==='year')renderYear();
+  else renderMonth();
+}
+
+function renderYear(){
+  const a=hP(new Date(2027,0,1)),b=hP(new Date(2027,11,31));
+  setHead('2027','السنة كاملة',a?`${a.year} – ${b.year}هـ`:'');
+  $('prev').disabled=$('next').disabled=true;
+  let all=0;
+  $('yg').innerHTML=MN.map((m,i)=>{
+    const n=new Date(2027,i+1,0).getDate();let h='<i></i>'.repeat(new Date(2027,i,1).getDay()),c=0;
+    for(let d=1;d<=n;d++){
+      const dt=new Date(2027,i,d),has=!!noteOf(kOf(dt));c+=has;
+      h+=`<i class="${dt.getDay()>=5?'we':''}${has?' has':''}${+dt===+TODAY?' td':''}">${d}</i>`;
+    }
+    all+=c;
+    return `<button class="ym${TODAY.getFullYear()===2027&&TODAY.getMonth()===i?' now':''}" data-m="${i}" aria-label="افتح ${m}${c?`، أيام فيها ملاحظات: ${c}`:''}"><strong>${m}${c?`<small>${c}</small>`:''}</strong><span aria-hidden="true">${h}</span></button>`;
+  }).join('');
+  $('yk').textContent=all?`أيام كتبت فيها: ${all}`:'الأيام التي تكتب فيها تظهر ملوّنة هنا';
 }
 
 function renderMonth(){
@@ -231,7 +261,7 @@ function setView(v){leave();view=v;if(v==='month')M=cur.getFullYear()===2027?cur
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 $('prev').onclick=()=>{leave();if(view==='day')cur=addD(cur,-1);else if(view==='week')cur=addD(cur,-7);else if(M>0)M--;render();};
 $('next').onclick=()=>{leave();if(view==='day')cur=addD(cur,1);else if(view==='week')cur=addD(cur,7);else if(M<11)M++;render();};
-$('today').onclick=()=>{leave();cur=new Date(TODAY);if(view==='month')M=TODAY.getFullYear()===2027?TODAY.getMonth():0;render();};
+$('today').onclick=()=>{leave();cur=new Date(TODAY);if(view==='year')view='month';if(view==='month')M=TODAY.getFullYear()===2027?TODAY.getMonth():0;render();};
 let sx=null;document.addEventListener('touchstart',e=>{sx=$('sheet').classList.contains('on')?null:e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>80&&!e.target.closest('textarea')){(dx>0?$('next'):$('prev')).click();}sx=null},{passive:true});
 
@@ -239,6 +269,7 @@ function openDay(k){leave();open=k;sheetOpen=true;$('pan').append($('dayPanel'))
 function closeDay(){leave();$('sheet').classList.remove('on');sheetOpen=false;open=null;render();}
 $('grid').onclick=e=>{const b=e.target.closest('.d');if(b)openDay(b.dataset.k)};
 $('wk').onclick=e=>{const b=e.target.closest('.wr');if(b)openDay(b.dataset.k)};
+$('yg').onclick=e=>{const b=e.target.closest('.ym');if(b){view='month';M=+b.dataset.m;render();scrollTo(0,0);}};
 $('cls').onclick=closeDay;
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeDay()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeDay();});
